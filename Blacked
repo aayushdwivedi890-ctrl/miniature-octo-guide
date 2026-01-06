@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Youth Summit 1.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #d4af37;
+            --color-primary-hover: #e5c158;
+            --color-text: #ffffff;
+            --color-text-secondary: #e8d5b7;
+            --color-bg: #0a0e27;
+            --color-surface: #1a1f3a;
+            --color-accent: #2d8fb9;
+            --duration-normal: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10,14,39,0.4) 0%, rgba(42,18,61,0.6) 100%), url('1000011507.jpg') center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'EB Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #d4af37 50%, #2d8fb9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #e8d5b7;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #d4af37 0%, #e5c158 100%);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--duration-normal) ease;
+            cursor: pointer;
+            border: 2px solid #d4af37;
+            margin: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 100%);
+        }
+
+        /* IMAGE SECTIONS WITH TEXT OVERLAYS */
+        .image-section {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 1;
+        }
+
+        .section-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-content h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .section-content p {
+            font-size: 1.2rem;
+            color: #e8d5b7;
+            margin: 0.8rem 0;
+            line-height: 1.8;
+        }
+
+        /* SECTION 1 - Why Join */
+        .section-1 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011499.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        /* SECTION 2 - Benefits Highlight */
+        .section-2 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011504.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        /* SECTION 3 - Dates & Venue */
+        .section-3 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011503.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        /* SECTION 4 - Vision */
+        .section-4 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011497.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .benefits-section h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            position: relative;
+            height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--duration-normal) ease;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .benefit-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .benefit-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            z-index: 2;
+            transition: all var(--duration-normal) ease;
+        }
+
+        .benefit-card:hover .benefit-overlay {
+            background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.95) 100%);
+        }
+
+        .benefit-name {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .benefit-description {
+            font-size: 1rem;
+            color: #e8d5b7;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* BENEFIT CARDS - IMAGES */
+        .benefit-1 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011499.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        .benefit-2 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011504.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        .benefit-3 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011503.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        .benefit-4 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011497.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        .benefit-5 {
+            background: linear-gradient(135deg, rgba(10,14,39,0.5) 0%, rgba(42,18,61,0.7) 100%), url('1000011501.jpg') center/cover;
+            background-attachment: fixed;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 2.5rem;
+            transition: all var(--duration-normal) ease;
+        }
+
+        .contact-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .contact-card p {
+            font-size: 1.1rem;
+            color: #e8d5b7;
+            margin: 0.5rem 0;
+        }
+
+        .contact-phone {
+            font-weight: 600;
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* INSTAGRAM SECTION */
+        .instagram-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(45, 143, 185, 0.1) 100%);
+            text-align: center;
+        }
+
+        .instagram-section h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .instagram-link {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #d4af37 0%, #e5c158 100%);
+            color: #0a0e27;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--duration-normal) ease;
+            border: 2px solid #d4af37;
+            font-size: 1rem;
+        }
+
+        .instagram-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-content h2 {
+                font-size: 2rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit-card {
+                height: 350px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AETHER YOUTH SUMMIT</h1>
+            <p>Where Youth, Leadership & Diplomacy Come Together</p>
+            <button class="btn">Join the Movement</button>
+            <button class="btn" style="background: transparent; border: 2px solid #d4af37;">Explore Benefits</button>
+        </div>
+    </section>
+
+    <!-- SECTION 1: Why Join -->
+    <section class="image-section section-1">
+        <div class="section-content">
+            <h2>Why Join The Aether?</h2>
+            <p>Are you ready to be part of something bigger?</p>
+            <p style="font-size: 1rem; margin-top: 2rem; color: #d4af37;">If diplomacy, leadership, networking, and creating real impact excites you, The Aether Youth Summit is the place for you.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Benefits Highlight -->
+    <section class="image-section section-2">
+        <div class="section-content">
+            <h2>Premium Benefits</h2>
+            <p>Letters of Recommendation & Official Certificates</p>
+            <p>Performance-Based Remuneration & Networking Opportunities</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Dates & Venue -->
+    <section class="image-section section-3">
+        <div class="section-content">
+            <h2>Event Details</h2>
+            <p>📅 August 2026</p>
+            <p>💻 Hybrid Mode (Online + Offline)</p>
+            <p>📍 University of Delhi</p>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Vision -->
+    <section class="image-section section-4">
+        <div class="section-content">
+            <h2>Not Just a Summit</h2>
+            <p>A legacy in the making. An experience, a network, and a movement.</p>
+            <p style="font-size: 1rem; margin-top: 2rem; color: #d4af37;">Join a passionate team, gain real exposure, and build a journey that actually matters.</p>
+        </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits-section">
+        <h2>Top 5 Benefits</h2>
+        <div class="benefits-grid">
+
+            <!-- Benefit 1: LORs -->
+            <div class="benefit-card benefit-1">
+                <img src="1000011499.jpg" alt="LORs" class="benefit-image">
+                <div class="benefit-overlay">
+                    <h3 class="benefit-name">🏅 LORs & LOAs</h3>
+                    <p class="benefit-description">Official, performance-based Letters of Recommendation & Appreciation. Perfect for college applications, internships, and MUNs.</p>
+                </div>
+            </div>
+
+            <!-- Benefit 2: Certificates -->
+            <div class="benefit-card benefit-2">
+                <img src="1000011504.jpg" alt="Certificates" class="benefit-image">
+                <div class="benefit-overlay">
+                    <h3 class="benefit-name">📜 Verified Certificates</h3>
+                    <p class="benefit-description">Recognized certificates for all Secretariats. Great for CVs, LinkedIn, and academic portfolios.</p>
+                </div>
+            </div>
+
+            <!-- Benefit 3: Remuneration -->
+            <div class="benefit-card benefit-3">
+                <img src="1000011503.jpg" alt="Remuneration" class="benefit-image">
+                <div class="benefit-overlay">
+                    <h3 class="benefit-name">💸 Performance-Based Pay</h3>
+                    <p class="benefit-description">Your efforts won't go unnoticed. Get remuneration based on work quality, commitment, and results.</p>
+                </div>
+            </div>
+
+            <!-- Benefit 4: Networking -->
+            <div class="benefit-card benefit-4">
+                <img src="1000011497.jpg" alt="Networking" class="benefit-image">
+                <div class="benefit-overlay">
+                    <h3 class="benefit-name">🤝 Expert Networking</h3>
+                    <p class="benefit-description">Connect with seasoned MUNers, organisers, and youth leaders. Connections that help you grow.</p>
+                </div>
+            </div>
+
+            <!-- Benefit 5: Skill Development -->
+            <div class="benefit-card benefit-5">
+                <img src="1000011501.jpg" alt="Skills" class="benefit-image">
+                <div class="benefit-overlay">
+                    <h3 class="benefit-name">📈 Skill Development</h3>
+                    <p class="benefit-description">Hands-on experience in management, coordination, communication, PR, leadership, and teamwork.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <h2>Meet The Founders</h2>
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>Preeti Verma</h3>
+                <p>Co-Founder</p>
+                <div class="contact-phone">📞 9275587051</div>
+            </div>
+
+            <div class="contact-card">
+                <h3>Shivank Tyagi</h3>
+                <p>Co-Founder</p>
+                <div class="contact-phone">📞 9871464551</div>
+            </div>
+
+            <div class="contact-card">
+                <h3>Vihaann Anand</h3>
+                <p>Co-Founder</p>
+                <div class="contact-phone">📞 7206257937</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INSTAGRAM SECTION -->
+    <section class="instagram-section">
+        <h2>Follow Our Journey</h2>
+        <p style="font-size: 1.2rem; color: #e8d5b7; margin-bottom: 2rem;">Stay updated with all announcements and exclusive insights</p>
+        <a href="https://www.instagram.com/aetheryouthsummit?igsh=YjZzZ3poYjNsdnp0" target="_blank" class="instagram-link">Follow @aetheryouthsummit</a>
+    </section>
+
+</body>
+</html>
